@@ -1,0 +1,13 @@
+[tool.poetry]
+name = "code-coverage-monitor"
+version = "0.1.0"
+description = "Monitor and visualize code coverage over time"
+
+[tool.poetry.dependencies]
+python = "^3.8"
+coverage = "^5.5"
+matplotlib = "^3.4"
+
+[build-system]
+requires = ["poetry>=0.12"]
+build-backend = "poetry.masonry.api"

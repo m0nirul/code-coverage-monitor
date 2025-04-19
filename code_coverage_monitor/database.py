@@ -1,11 +1,18 @@
-class Database:
-    def __init__(self):
-        pass
-    
-    def connect(self):
-        # Logic to connect to the database
-        pass
-    
-    def disconnect(self):
-        # Logic to disconnect from the database
-        pass
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from .models import Base
+
+DATABASE_URL = 'sqlite:///./test.db'
+
+engine = create_engine(DATABASE_URL)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+Base.metadata.create_all(bind=engine)
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()

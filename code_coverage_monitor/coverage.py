@@ -1,23 +1,12 @@
-from typing import List, Dict
-
-def get_coverage_data() -> List[Dict[str, float]]:
-    """Retrieve historical coverage data.
-
-    Returns:
-        List[Dict[str, float]]: List of coverage data points.
-    """
-    # Placeholder for actual implementation
-    return []
+from typing import List
 
 
-def calculate_trends(data: List[Dict[str, float]]) -> Dict[str, float]:
-    """Calculate trends from historical coverage data.
-
-    Args:
-        data (List[Dict[str, float]]): Historical coverage data.
-
-    Returns:
-        Dict[str, float]: Trend data.
-    """
-    # Placeholder for actual implementation
-    return {}
+class Coverage:
+    def __init__(self, data: List[dict]):
+        self.data = data
+    
+    def get_coverage_data(self) -> List[dict]:
+        return self.data
+    
+    def add_coverage_record(self, record: dict):
+        self.data.append(record)

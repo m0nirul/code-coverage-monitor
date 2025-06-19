@@ -1,3 +1,7 @@
-from .coverage import get_coverage_data, calculate_trends
-
-__all__ = ['get_coverage_data', 'calculate_trends']
+from .main import main
+from .database import Database
+from .coverage import Coverage
+from .models import CoverageModel
+from .processors.coverage_processor import CoverageProcessor
+from .processors.trend_processor import TrendProcessor
+from .pipeline_integration import CIIntegration

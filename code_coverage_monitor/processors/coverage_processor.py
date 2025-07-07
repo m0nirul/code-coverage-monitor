@@ -1,9 +1,8 @@
-from code_coverage_monitor.coverage import CoverageData
-
+from code_coverage_monitor.coverage import Coverage
 
 class CoverageProcessor:
-    def __init__(self, coverage_data: CoverageData):
-        self.coverage_data = coverage_data
+    def __init__(self, coverage_data: dict):
+        self.coverage = Coverage(coverage_data)
 
-    def process(self) -> Dict[str, float]:
-        return self.coverage_data.process_coverage_data()
+    def process(self) -> float:
+        return self.coverage.calculate_total_coverage()

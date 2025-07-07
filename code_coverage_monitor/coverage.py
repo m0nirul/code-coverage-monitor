@@ -1,21 +1,13 @@
-from typing import Dict, List
+from typing import Dict
 
-
-class CoverageData:
-    def __init__(self, coverage_data: Dict[str, List[int]]):
+class Coverage:
+    def __init__(self, coverage_data: Dict[str, float]):
         self.coverage_data = coverage_data
 
-    def get_coverage_for_file(self, file_name: str) -> List[int]:
-        return self.coverage_data.get(file_name, [])
+    def calculate_total_coverage(self) -> float:
+        total_lines = sum(self.coverage_data.values())
+        covered_lines = sum(value for value in self.coverage_data.values() if value > 0)
+        return (covered_lines / total_lines) * 100 if total_lines > 0 else 0
 
-    def add_coverage_data(self, file_name: str, coverage: List[int]):
-        self.coverage_data[file_name] = coverage
-
-    def process_coverage_data(self) -> Dict[str, float]:
-        processed_data = {}
-        for file_name, coverage in self.coverage_data.items():
-            total_lines = sum(coverage)
-            covered_lines = sum(1 for c in coverage if c > 0)
-            if total_lines > 0:
-                processed_data[file_name] = covered_lines / total_lines
-        return processed_data
+    def get_coverage_per_file(self) -> Dict[str, float]:
+        return self.coverage_data

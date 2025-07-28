@@ -1,7 +1,11 @@
-from dataclasses import dataclass
+from pydantic import BaseModel
 from datetime import datetime
 
-@dataclass
-class CoverageData:
+class CoverageData(BaseModel):
+    timestamp: datetime
+    lines_covered: int
+    total_lines: int
+
+class ProcessedCoverageData(BaseModel):
     timestamp: datetime
     coverage: float

@@ -1,3 +1,3 @@
-from .pipeline_integration import CIIntegration
+from .trend_visualization import plot_trend
 
-__all__ = ['CIIntegration']
+__all__ = ['plot_trend']

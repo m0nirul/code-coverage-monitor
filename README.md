@@ -1,32 +1,31 @@
 # Code Coverage Monitor
 
-## Overview
-The Code Coverage Monitor is a tool designed to monitor and visualize code coverage over time. It provides features such as historical coverage data, trend visualization, and integration with CI/CD pipelines.
+A tool to monitor and visualize code coverage over time.
 
 ## Features
-- **Historical Coverage Data**: Track code coverage metrics over time.
-- **Trend Visualization**: Visualize trends in code coverage to identify improvements or regressions.
-- **CI/CD Integration**: Seamlessly integrate with your CI/CD pipelines to automatically monitor coverage.
+- Historical coverage data
+- Trend visualization
+- Integration with CI/CD pipelines
 
 ## Installation
-To install the Code Coverage Monitor, you can use pip:
-```sh
-pip install code-coverage-monitor
+
+```bash
+pip install -r requirements.txt
 ```
 
 ## Usage
-To use the Code Coverage Monitor, you can follow these steps:
-1. Configure your CI/CD pipeline to run the coverage monitor.
-2. Visualize the coverage trends using the provided visualization tools.
-3. Monitor the historical data to ensure code coverage is improving over time.
 
-## Configuration
-The Code Coverage Monitor can be configured using a configuration file. Here is an example configuration:
-```yaml
-coverage:
-  threshold: 80
-  report_format: html
+```bash
+python main.py
 ```
 
+## Trend Visualization
+
+The `trend_visualization` module provides functionality to generate and save plots of code coverage trends.
+
+- `generate_trend_plot(data)`: Generates a plot of the coverage trend data.
+- `save_plot(file_path)`: Saves the generated plot to a file.
+
 ## Contributing
-Contributions are welcome! Please open an issue or submit a pull request.
+
+Please read `CONTRIBUTING.md` for details on our code of conduct, and the process for submitting pull requests to us.

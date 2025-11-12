@@ -1,29 +1,15 @@
-from typing import Any, Dict
+import re
 
 
-class DataValidator:
-    @staticmethod
-    def validate_coverage_data(data: Dict[str, Any]) -> bool:
-        # Basic validation for coverage data
-        if not isinstance(data, dict):
-            return False
-        if 'timestamp' not in data or 'coverage' not in data:
-            return False
-        if not isinstance(data['timestamp'], int):
-            return False
-        if not isinstance(data['coverage'], (int, float)):
-            return False
-        return True
+class CoverageDataValidator:
+    def __init__(self):
+        self.valid_pattern = re.compile(r'^[0-9]{1,3}\.[0-9]{1,2}%$')
 
-    @staticmethod
-    def validate_trend_data(data: Dict[str, Any]) -> bool:
-        # Basic validation for trend data
-        if not isinstance(data, dict):
-            return False
-        if 'start_date' not in data or 'end_date' not in data or 'trends' not in data:
-            return False
-        if not isinstance(data['start_date'], str) or not isinstance(data['end_date'], str):
-            return False
-        if not isinstance(data['trends'], list):
-            return False
+    def is_valid_coverage(self, coverage_data: str) -> bool:
+        return bool(self.valid_pattern.match(coverage_data))
+
+    def validate_coverage_data(self, coverage_data: dict) -> bool:
+        for key, value in coverage_data.items():
+            if not self.is_valid_coverage(value):
+                return False
         return True

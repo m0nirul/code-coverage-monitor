@@ -1,14 +1,15 @@
-from typing import Dict
-from .models import CoverageData
+from .validators import CoverageDataValidator
+
 
 class Coverage:
-    def __init__(self, data: Dict):
+    def __init__(self, data: dict):
         self.data = data
+        self.validator = CoverageDataValidator()
 
-    def parse_data(self) -> CoverageData:
-        # Placeholder for parsing logic
-        return CoverageData(**self.data)
+    def validate(self) -> bool:
+        return self.validator.validate_coverage_data(self.data)
 
-    def get_coverage_percentage(self) -> float:
-        # Placeholder for coverage calculation logic
-        return 0.0
+    def get_coverage(self) -> dict:
+        if not self.validate():
+            raise ValueError("Invalid coverage data")
+        return self.data

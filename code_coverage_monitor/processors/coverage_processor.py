@@ -1,14 +1,13 @@
-from typing import Dict, List
+from code_coverage_monitor.coverage import Coverage
+
 
 class CoverageProcessor:
-    def __init__(self, data: Dict[str, List[int]]):
-        self.data = data
+    def __init__(self, coverage_data):
+        self.coverage = Coverage(coverage_data)
 
-    def process(self) -> Dict[str, float]:
-        processed_data = {}
-        for key, values in self.data.items():
-            if values:
-                processed_data[key] = sum(values) / len(values)
-            else:
-                processed_data[key] = 0.0
-        return processed_data
+    def process(self):
+        coverage_percentage = self.coverage.calculate_coverage()
+        return {
+            'coverage_percentage': coverage_percentage,
+            'coverage_data': self.coverage.get_coverage_data()
+        }

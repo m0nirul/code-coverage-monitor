@@ -1,36 +1,14 @@
-'''
-Trend Visualization Module
-==========================
-
-This module is responsible for generating visualizations of code coverage trends over time.
-
-Functions:
-----------
-- `generate_trend_plot(data)`: Generates a plot of the coverage trend data.
-- `save_plot(file_path)`: Saves the generated plot to a file.
-'''
-
 import matplotlib.pyplot as plt
 
-def generate_trend_plot(data):
-    """Generates a plot of the coverage trend data.
+from code_coverage_monitor.models import CoverageData
 
-    Args:
-        data (list): A list of coverage data points.
-    """
-    plt.figure(figsize=(10, 5))
-    plt.plot(data, marker='o')
+
+def plot_trend(data: list[CoverageData]) -> None:
+    dates = [entry.date for entry in data]
+    coverages = [entry.coverage for entry in data]
+    plt.plot(dates, coverages, marker='o')
     plt.title('Code Coverage Trend')
-    plt.xlabel('Time')
-    plt.ylabel('Coverage (%)')
+    plt.xlabel('Date')
+    plt.ylabel('Coverage Percentage')
     plt.grid(True)
-    return plt
-
-def save_plot(file_path):
-    """Saves the generated plot to a file.
-
-    Args:
-        file_path (str): The path to save the plot.
-    """
-    plt.savefig(file_path)
-    plt.close()
+    plt.show()
